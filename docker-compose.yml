@@ -1,0 +1,30 @@
+services:
+
+  ms-pedidos:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: ms-pedidos:latest
+
+    container_name: ms-pedidos
+
+    restart: unless-stopped
+
+    ports:
+      - "8081:8081"
+
+    env_file:
+      - /home/ec2-user/cloudnative/pedidos.env
+
+    volumes:
+      - /home/ec2-user/cloudnative/wallet-pedidos:/app/wallet:ro
+
+    networks:
+      - cloudnative-network
+
+networks:
+
+  cloudnative-network:
+    external: true
